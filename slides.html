@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chin9501 slides</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;900&family=Press+Start+2P&family=Courier+Prime:wght@700&family=Poppins:wght@400;700&family=Monoton&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bar-height: 80px;
+            --accent-red: #ff4757;
+            --accent-blue: #2ed573;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #111;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- SCROLL CONTAINER --- */
+        #deck {
+            width: 100vw;
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+        #deck::-webkit-scrollbar { display: none; }
+
+        section {
+            width: 100vw;
+            height: 100vh;
+            scroll-snap-align: start;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-bottom: var(--bar-height);
+        }
+
+        /* --- SUBTITLE BAR --- */
+        .script-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: var(--bar-height);
+            background: rgba(0,0,0,0.9);
+            border-top: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .sb-pinyin { color: #f1c40f; font-size: 0.9rem; font-family: 'Courier Prime', monospace; margin-bottom: 4px; }
+        .sb-hanzi { color: white; font-size: 1.3rem; font-family: 'Noto Sans SC', sans-serif; letter-spacing: 1px; }
+
+        /* --- SLIDE 1: INTRO (ULTRA CREATIVE) --- */
+        #s1 {
+            background: #090909;
+            overflow: hidden;
+            position: relative;
+        }
+        #s1::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: repeating-conic-gradient(#111 0% 25%, #222 0% 50%);
+            background-size: 100px 100px;
+            animation: scrollBg 20s linear infinite;
+            opacity: 0.3; z-index: 0;
+        }
+        .hero-content {
+            z-index: 10; text-align: center; position: relative;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .hello-bubble {
+            background: #fff; color: #000; padding: 15px 40px; border-radius: 50px;
+            font-weight: bold; font-size: 1.8rem; margin-bottom: 20px;
+            position: relative; animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 0 #bdc3c7;
+        }
+        .hello-bubble::after {
+            content: ''; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%);
+            border-width: 15px 15px 0; border-style: solid; border-color: #fff transparent transparent;
+        }
+        .big-face {
+            font-size: 160px; animation: headBob 3s infinite ease-in-out;
+            filter: drop-shadow(0 30px 50px rgba(0,0,0,0.5));
+            margin: 20px 0;
+        }
+        .name-glitch {
+            font-size: 9rem; font-weight: 900; color: #fff; line-height: 1;
+            text-transform: uppercase; letter-spacing: -5px;
+            text-shadow: 5px 5px 0 #ff00de, -5px -5px 0 #00ffff;
+            font-family: 'Monoton', cursive; margin: 0;
+            animation: rgbShake 2s infinite;
+        }
+        .role-sticker {
+            background: #f1c40f; color: #000; padding: 15px 50px;
+            font-family: 'Courier Prime', monospace; font-weight: bold; font-size: 2.5rem;
+            transform: rotate(-5deg); margin-top: 30px;
+            border: 5px solid #000;
+            box-shadow: 15px 15px 0 #fff;
+            animation: stickerFloat 5s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .role-sticker:hover { transform: rotate(0deg) scale(1.1); }
+        
+        /* New styles for user photos */
+        .photo-circle {
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            object-fit: cover;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        .photo-full-rounded {
+            width: 250px; height: auto;
+            border-radius: 30px;
+            border: 5px solid white;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            animation: float 4s infinite ease-in-out;
+        }
+        .photo-polaroid {
+            width: 300px;
+            background: white;
+            padding: 15px 15px 50px 15px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            transform: rotate(-5deg);
+            position: absolute;
+            top: 50%; left: 15%; /* Moved to Left */
+            transform: translateY(-50%) rotate(-5deg);
+            z-index: 15;
+            transition: transform 0.3s;
+        }
+        .photo-polaroid:hover { transform: translateY(-50%) rotate(0deg) scale(1.1); z-index: 40; }
+        .photo-polaroid img { width: 100%; height: auto; border: 1px solid #eee; }
+        
+        .photo-rounded {
+            width: auto; height: auto;
+            max-width: 100%; max-height: 350px;
+            border-radius: 25px;
+            display: block;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .photo-framed {
+            width: 200px;
+            border: 10px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transform: rotate(3deg);
+            position: absolute;
+            bottom: 100px; left: 10%; /* Moved to Left */
+            z-index: 20;
+        }
+
+        @keyframes scrollBg { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-100px) rotate(5deg); } }
+
+        @keyframes headBob { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-30px) rotate(5deg); } }
+        @keyframes rgbShake { 0% { text-shadow: 5px 5px 0 #ff00de, -5px -5px 0 #00ffff; } 50% { text-shadow: -5px 5px 0 #ff00de, 5px -5px 0 #00ffff; } 100% { text-shadow: 5px 5px 0 #ff00de, -5px -5px 0 #00ffff; } }
+        @keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+        @keyframes stickerFloat { 0%,100% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(5deg) translateY(-15px); } }
+
+        /* --- SLIDE 2: WEATHER SPLIT (UPDATED) --- */
+        #s2 { display: flex; width: 100%; }
+        .split-zone {
+            width: 50%; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            position: relative;
+            color: white; text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+        .split-zone::before { content: ''; position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.4); z-index: 1; }
+        .split-content { position: relative; z-index: 2; text-align: center; }
+        
+        .sz-indo { background: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/bf/10/29/parque-nacional-de-komodo.jpg?w=1200&h=-1&s=1') center/cover; }
+        .sz-canada { background: url('https://www.destinationcanada.com/_next/image?url=https%3A%2F%2Fadmin.destinationcanada.com%2Fsites%2Fdefault%2Ffiles%2F2025-02%2FDC-BE-Incentive-QC-2023-08_0.jpg&w=1920&q=75') center/cover; }
+        
+        .temp-badge {
+            font-size: 3rem; font-weight: bold; padding: 10px 20px; border-radius: 10px; margin-bottom: 20px; display: inline-block;
+        }
+
+        /* --- SLIDE 3: ENGINEERING SPLIT (UPDATED) --- */
+        #s3 { display: flex; width: 100%; background: #dfe6e9; justify-content: center; align-items: center; }
+        .eng-card {
+            width: 700px; /* Reduced width */
+            height: 500px;
+            display: flex;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+            animation: float 6s infinite ease-in-out;
+        }
+        .external-study-photo {
+            height: 500px; width: auto;
+            border-radius: 25px;
+            margin-right: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+            animation: float 6s infinite ease-in-out;
+            animation-delay: 0.5s; /* Slight offset */
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .eng-left {
+            width: 65%; height: 100%;
+            background: white;
+            display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+            padding: 60px;
+            border-radius: 25px 0 0 25px;
+        }
+        .eng-right {
+            width: 35%; height: 100%;
+            background: #2c3e50;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 40px;
+            border-radius: 0 25px 25px 0;
+        }
+        .pinyin-red {
+            color: #ff4757;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-family: 'Courier Prime', monospace;
+            margin-bottom: 15px;
+        }
+        .hanzi-large {
+            color: #2d3436;
+            font-size: 3.5rem;
+            font-weight: 900;
+            font-family: 'Noto Sans SC', sans-serif;
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+        .hanzi-medium {
+            color: #2d3436;
+            font-size: 2rem;
+            font-weight: 400;
+            font-family: 'Noto Sans SC', sans-serif;
+            line-height: 1.5;
+        }
+        .hanzi-red {
+            color: #ff4757;
+        }
+        .percent-box {
+            background: #ff4757;
+            width: 200px;
+            padding: 30px 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .percent-value {
+            font-size: 4rem;
+            font-weight: 900;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+        .percent-label {
+            color: white;
+            font-size: 1rem;
+            margin-top: 10px;
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        
+        /* --- SLIDE 4: FAMILY --- */
+        #s4 { background: #2c3e50; }
+        .card-container { display: flex; gap: 20px; }
+        .family-card {
+            width: 180px; height: 280px; background: white; border-radius: 15px;
+            display: flex; flex-direction: column; align-items: center; padding: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3); transition: transform 0.3s;
+        }
+        .family-card:hover { transform: translateY(-20px); }
+        .fc-img { width: 100%; height: 60%; background: #dfe6e9; border-radius: 10px; margin-bottom: 10px; background-size: cover; background-position: center; }
+
+        /* --- SLIDE 4b: WORK & EAT (CREATIVE) --- */
+        #s4b { background: #2f3640; display: flex; gap: 50px; }
+        .clock-face {
+            width: 300px; height: 300px; border: 15px solid #dcdde1; border-radius: 50%;
+            position: relative; background: white;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 0 50px rgba(255,255,255,0.1);
+        }
+        .clock-hand {
+            width: 10px; height: 120px; background: #2f3640;
+            position: absolute; bottom: 50%; transform-origin: bottom;
+            animation: spinClock 4s linear infinite;
+            border-radius: 5px;
+        }
+        .clock-hand.hour { height: 80px; animation-duration: 12s; width: 15px; }
+        .dinner-plate {
+            width: 300px; height: 300px; background: #ff9f43; border-radius: 50%;
+            border: 15px solid white; position: relative;
+            display: flex; justify-content: center; align-items: center;
+            animation: pulsePlate 1s infinite alternate;
+            box-shadow: 0 0 50px #e67e22;
+            display: none; /* Hidden by default */
+        }
+        .food-emoji { font-size: 8rem; animation: wiggle 2s infinite; }
+        
+        .schedule-text {
+            font-size: 4rem; color: #dcdde1; font-family: 'Poppins', sans-serif; font-weight: bold;
+            text-align: left;
+        }
+        .highlight-eat { color: #ff9f43; font-size: 5rem; display: block; }
+
+        /* Hover trigger handled via JS conceptually, but we use CSS hover on section */
+        #s4b:hover .clock-face { display: none; }
+        #s4b:hover .dinner-plate { display: flex; }
+        #s4b:hover { background: white; }
+        #s4b:hover .schedule-text { color: #2f3640; }
+
+        @keyframes spinClock { to { transform: rotate(360deg); } }
+        @keyframes pulsePlate { from { transform: scale(1); } to { transform: scale(1.05); } }
+        @keyframes wiggle { 0%,100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+
+        /* --- SLIDE 5a: SHOPPING SPREE (CREATIVE) --- */
+        #s5a { 
+            background: #feca57; 
+            overflow: hidden; 
+            perspective: 800px;
+        }
+        .cart-3d {
+            font-size: 150px;
+            animation: driveCart 3s infinite linear;
+            position: absolute; bottom: 150px; left: -200px;
+            z-index: 20;
+        }
+        .buy-btn {
+            background: #ff6b6b; color: white; 
+            padding: 40px 100px; 
+            border-radius: 100px;
+            font-family: 'Press Start 2P', cursive; 
+            font-size: 2.5rem; 
+            box-shadow: 0 15px 0 #c23616, 0 20px 50px rgba(0,0,0,0.3); 
+            cursor: pointer; 
+            position: relative; z-index: 30;
+            transition: transform 0.1s;
+            animation: attention 0.5s infinite alternate;
+        }
+        .buy-btn:active { transform: translateY(15px); box-shadow: 0 0 0 #c23616; }
+        
+        .raining-item {
+            position: absolute; top: -100px; font-size: 80px;
+            animation: rainDown 2s infinite linear;
+            opacity: 0.8;
+        }
+        @keyframes driveCart { 0% { left: -200px; transform: scaleX(1); } 49% { transform: scaleX(1); } 50% { left: 120%; transform: scaleX(-1); } 100% { left: 120%; transform: scaleX(-1); } }
+        @keyframes rainDown { to { transform: translateY(120vh) rotate(720deg); } }
+        @keyframes attention { from { transform: scale(1); } to { transform: scale(1.05); } }
+
+        /* --- SLIDE 7b: THE FEAST (CREATIVE) --- */
+        #s7b { background: #2c3e50; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+        .table-top {
+            position: relative; width: 120%; height: 500px;
+            background: #d35400; border-radius: 50% 50% 0 0;
+            box-shadow: 0 -20px 50px rgba(0,0,0,0.5);
+            display: flex; justify-content: center; align-items: center;
+            margin-top: 200px;
+            transform: scale(1.2);
+        }
+        .dish {
+            font-size: 6rem; position: absolute;
+            animation: floatDish 3s infinite ease-in-out;
+        }
+        .dish-1 { left: 20%; top: -80px; animation-delay: 0s; }
+        .dish-2 { left: 50%; top: -120px; transform: translateX(-50%); animation-delay: 1s; }
+        .dish-3 { right: 20%; top: -80px; animation-delay: 0.5s; }
+        
+        .bill-receipt {
+            background: white; width: 250px; height: 350px;
+            position: relative; z-index: 10;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transform: rotate(5deg) translateY(-50px);
+            padding: 20px; font-family: 'Courier Prime', monospace;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .stamp-paid {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-15deg) scale(0);
+            border: 5px solid #e74c3c; color: #e74c3c;
+            font-size: 2rem; font-weight: 900; padding: 10px 20px; text-transform: uppercase;
+            animation: stampIt 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 1s;
+        }
+        @keyframes floatDish { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        @keyframes stampIt { to { transform: translate(-50%, -50%) rotate(-15deg) scale(1); opacity: 1; } }
+
+        /* --- SLIDE 5: SHOPPING --- */
+        #s5 { background: #fdcb6e; }
+        .receipt {
+            background: white; width: 380px; padding: 30px; font-family: 'Courier Prime', monospace;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); transform: rotate(-3deg);
+        }
+        .r-item { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px dashed #ccc; padding-bottom: 5px; }
+
+        /* --- SLIDE 6: FOOD --- */
+        #s6 { background: #ffcccc; }
+        .phone-app {
+            width: 320px; height: 550px; background: white; border-radius: 30px;
+            border: 8px solid #333; overflow: hidden; position: relative;
+        }
+        .swipe-card { width: 90%; height: 250px; background: #eee; margin: 20px auto; border-radius: 10px; background-size: cover; background-position: center; }
+
+        /* --- SLIDE 7: DRINKS (REDESIGNED - NEON CAFE) --- */
+        #s7 { 
+            background-color: #050505; 
+            background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1280&q=80');
+            background-size: cover;
+            flex-direction: column;
+        }
+        .neon-sign {
+            border: 4px solid #fff;
+            border-radius: 20px;
+            padding: 30px 60px;
+            box-shadow: 0 0 20px #ff00de, inset 0 0 20px #ff00de;
+            margin-bottom: 40px;
+            animation: flicker 2s infinite alternate;
+        }
+        .neon-text {
+            font-family: 'Monoton', cursive;
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 0 0 10px #ff00de, 0 0 20px #ff00de, 0 0 40px #ff00de;
+            text-transform: uppercase;
+        }
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+            20%, 24%, 55% { opacity: 0.5; }
+        }
+        .drink-options { display: flex; gap: 50px; }
+        .drink-item { text-align: center; color: white; }
+        .drink-icon { font-size: 5rem; margin-bottom: 10px; filter: drop-shadow(0 0 10px cyan); }
+        .hot-tag { background: #e74c3c; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; box-shadow: 0 0 15px #e74c3c; transform: rotate(-10deg); display: inline-block; margin-top: 10px; }
+
+        /* --- SLIDE 8: FRIENDS --- */
+        #s8 { background: #dcdde1; }
+        .chat-ui { width: 450px; display: flex; flex-direction: column; gap: 15px; }
+        .bubble { background: white; padding: 15px; border-radius: 20px 20px 20px 0; max-width: 80%; }
+        .bubble.me { background: #0984e3; color: white; border-radius: 20px 20px 0 20px; align-self: flex-end; }
+
+        /* --- SLIDE 9: OUTRO --- */
+        #s9 { background: black; color: white; text-align: center; }
+        .end-text { font-size: 4rem; color: #f1c40f; }
+
+    </style>
+</head>
+<body>
+
+    <div id="deck">
+
+        <!-- SLIDE 1: INTRO -->
+        <section id="s1">
+            <div class="hero-content">
+                <div class="hello-bubble">HELLO WORLD!</div>
+                <div class="big-face">😎</div>
+                <h1 class="name-glitch">DANY</h1>
+                <div class="role-sticker">STUDENT</div>
+            </div>
+            <div class="script-bar">
+                <div class="sb-pinyin">Dàjiā hǎo, wǒ jiào Dany. Hěn gāoxìng rènshi nǐmen.</div>
+                <div class="sb-hanzi">大家好,我叫Dany,很高兴认识你们。</div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: IDENTITY (UPDATED - REAL PHOTOS) -->
+        <section id="s2">
+            <div class="split-zone sz-indo">
+                <div class="split-content">
+                    <img src="yinni ren.JPG" class="photo-full-rounded" alt="Me">
+                    <div class="temp-badge" style="background: rgba(231, 76, 60, 0.9);">35°C</div>
+                    <h1>HOME</h1>
+                    <h2>(Indonesia)</h2>
+                </div>
+            </div>
+            <div class="split-zone sz-canada">
+                <div class="split-content">
+                    <div class="temp-badge" style="background: rgba(52, 152, 219, 0.9);">-20°C</div>
+                    <h1>SCHOOL</h1>
+                    <h2>(Canada)</h2>
+                </div>
+            </div>
+            <div class="script-bar">
+                <div class="sb-pinyin">Wǒ shì Yìnní rén. Wǒ shì Jiānádà de xuésheng.</div>
+                <div class="sb-hanzi">我是印尼人。我是加拿大的学生。</div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: ENGINEERING (UPDATED SPLIT DESIGN) -->
+        <section id="s3">
+            <img src="study.JPG" class="external-study-photo" alt="Study">
+            <div class="eng-card">
+                <div class="eng-left">
+                    <div class="pinyin-red">WŌ XUÉXÍ GŌNGCHÉNG</div>
+                    <div class="hanzi-large">我学习<br>工程</div>
+                    <div class="pinyin-red">SUĪRÁN WŌ HẼN MÁNG, DÀNSHÌ</div>
+                    <div class="pinyin-red">WŌ BÙ LÈI</div>
+                    <div class="hanzi-medium">虽然我很忙,</div>
+                    <div class="hanzi-medium">但是我<span class="hanzi-red">不</span>累</div>
+                </div>
+                <div class="eng-right">
+                    <div class="percent-box">
+                        <div class="percent-value">100%</div>
+                        <div class="percent-label">Passion / 喜欢</div>
+                    </div>
+                    <div class="percent-box">
+                        <div class="percent-value">0%</div>
+                        <div class="percent-label">Tired / 累</div>
+                    </div>
+                </div>
+            </div>
+            <div class="script-bar">
+                <div class="sb-pinyin">Wǒ xuéxí gōngchéng... Suīrán wǒ hěn máng, dànshì wǒ bù lèi.</div>
+                <div class="sb-hanzi">我学习工程。我喜欢我的专业。虽然我很忙,但是我不累。</div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: FAMILY -->
+        <section id="s4">
+            <div class="card-container">
+                <div class="family-card">
+                    <div class="fc-img" style="background-image: url('https://cdn-icons-png.flaticon.com/512/3048/3048122.png');"></div>
+                    <h3>爸爸</h3>
+                    <p>Dad</p>
+                </div>
+                <div class="family-card">
+                    <div class="fc-img" style="background-image: url('https://cdn-icons-png.flaticon.com/512/2922/2922561.png');"></div>
+                    <h3>妈妈</h3>
+                    <p>Mom</p>
+                </div>
+                <div class="family-card">
+                    <div class="fc-img" style="background-image: url('https://cdn-icons-png.flaticon.com/512/3048/3048127.png');"></div>
+                    <h3>哥哥</h3>
+                    <p>Brother</p>
+                </div>
+                <div class="family-card" style="border: 3px solid #0984e3;">
+                    <div class="fc-img" style="background-image: url('https://cdn-icons-png.flaticon.com/512/2922/2922510.png');"></div>
+                    <h3>我</h3>
+                    <p>Me</p>
+                </div>
+            </div>
+            <div class="script-bar">
+                <div class="sb-pinyin">Wǒ jiā yǒu sì kǒu rén: bàba, māma, wǒ hé wǒ de gēge. Wǒ méiyǒu jiějie hé dìdi. Wǒ hěn ài wǒ de jiārén.</div>
+                <div class="sb-hanzi">我家有四口人:爸爸、妈妈、我和我的哥哥。我没有姐姐和弟弟。我很爱我的家人。</div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4b: WORK & EAT (CREATIVE INTERACTIVE) -->
+        <section id="s4b">
+            <!-- Default State: Boring Clock -->
+            <div class="clock-face">
+                <div class="clock-hand hour"></div>
+                <div class="clock-hand minute"></div>
+            </div>
+            <!-- Hover State: Delicious Dinner -->
+            <div class="dinner-plate">
+                <div class="food-emoji">🥘</div>
+            </div>
+            
+            <div style="margin-left: 50px;">
+                <div class="schedule-text">WORK... WORK...</div>
+                <div class="schedule-text highlight-eat">FAMILY DINNER!</div>
+                <p style="color: #7f8fa6; margin-top: 10px;">(Hover to clock off!)</p>
+            </div>
+
+            <div class="script-bar">
+                <div class="sb-pinyin">Wǒ de jiārén dōu gōngzuò. Wǒmen chángcháng yīqǐ chīfàn.</div>
+                <div class="sb-hanzi">我的家人都工作。我们常常一起吃饭。</div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5a: SHOPPING SPREE (CREATIVE CHAOS) -->
+        <section id="s5a">
+            <div class="raining-item" style="left: 10%; animation-delay: 0s;">👠</div>
+            <div class="raining-item" style="left: 30%; animation-delay: 1s;">👗</div>
+            <div class="raining-item" style="left: 50%; animation-delay: 0.5s;">👜</div>
+            <div class="raining-item" style="left: 70%; animation-delay: 1.5s;">📱</div>
+            <div class="raining-item" style="left: 90%; animation-delay: 0.2s;">🎮</div>
+            
+            <div class="photo-polaroid">
+                <img src="shopping.jpeg" alt="Shopping">
+            </div>
+            
+            <div class="cart-3d">🛒</div>
+            <div class="buy-btn">BUY ALL!</div>
+            
+            <div class="script-bar">
+                <div class="sb-pinyin">Wǒ hěn xǐhuān mǎi dōngxi.</div>
+                <div class="sb-hanzi">我很喜欢买东西。</div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: SHOPPING -->
+        <section id="s5">
+            <div class="receipt">
+                <h3 style="text-align: center; border-bottom: 2px solid black; padding-bottom: 10px;">SUPERMARKET</h3>
+                <br>
+                <div class="r-item"><span>Cake 🍰</span><span>$5.00</span></div>
+                <div class="r-item"><span>Tomatoes 🍅</span><span>$3.00</span></div>
+                <div class="r-item"><span>Noodles 🍜</span><span>$4.00</span></div>
+                <br>
+                <div class="r-item" style="font-weight: bold;"><span>TOTAL:</span><span>HAPPINESS</span></div>
+            </div>
+            <div class="script-bar">
+                <div class="sb-pinyin">Wǒ xǐhuān qù chāoshì mǎi gèzhǒng gèyàng de shíwù.</div>
+                <div class="sb-hanzi">我喜欢去超市买各种各样的食物。</div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: FOOD -->
+        <section id="s6">
+            <div class="phone-app">
+                <div style="background: #e17055; color: white; padding: 15px; text-align: center;">YummyEats</div>
+                <div class="swipe-card" style="background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80')"></div>
+                <div style="padding: 20px;">
+                    <h2>Cake & Tomato</h2>
+                    <p>⭐⭐⭐⭐⭐</p>
+                    <p style="color: #666; font-size: 0.9rem;">"Delicious!"</p>
+                </div>
+            </div>
+            <div class="script-bar">
+                <div class="sb-pinyin">Wǒ yě hěn xǐhuān mǎi dàngāo hé fānqié. Miàn yě hěn hǎochī.</div>
+                <div class="sb-hanzi">我也很喜欢买蛋糕和番茄。面也很好吃。</div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: DRINKS (REDESIGNED - NEON CAFE) -->
+        <section id="s7">
+            <div class="neon-sign">
+                <div class="neon-text">OPEN 24/7</div>
+            </div>
+            
+            <div class="drink-options">
+                <div class="drink-item">
+                    <div class="drink-icon">☕</div>
+                    <h2>Coffee</h2>
+                    <div class="pinyin">Kāfēi</div>
+                </div>
+                
+                <div class="drink-item">
+                    <div class="drink-icon">🧋</div>
+                    <h2>Milk Tea</h2>
+                    <div class="pinyin">Nǎichá</div>
+                    <div class="hot-tag">Hot is Best!</div>
+                </div>
+            </div>
+
+            <div class="script-bar">
+                <div class="sb-pinyin">Wǒ xǐhuān hē nǎichá hé kāfēi, rè nǎichá hěn hǎohē.</div>
+                <div class="sb-hanzi">我喜欢喝奶茶和咖啡,热奶茶很好喝。</div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7b: THE FEAST (CREATIVE ANIMATED) -->
+        <section id="s7b">
+            <div class="table-top">
+                <img src="eating.JPG" class="photo-framed" style="width: 300px; bottom: 50px; left: 15%; transform: rotate(-5deg);" alt="Eating">
+                <div class="dish dish-1">🍜</div>
+                <div class="dish dish-2">🍚</div>
+                <div class="dish dish-3">🥘</div>
+                
+                <div class="bill-receipt">
+                    <h3>BILL</h3>
+                    <p>Nasi Goreng..$10</p>
+                    <p>Satay.......$15</p>
+                    <p>Rendang.....$20</p>
+                    <hr style="width:100%; margin: 10px 0;">
+                    <h3>TOTAL: $45</h3>
+                    <div class="stamp-paid">PAID BY DANY</div>
+                </div>
+            </div>
+            <div class="script-bar">
+                <div class="sb-pinyin">Wǎnshang... Wǒ xǐhuān hé péngyǒu qù chīfàn. Wǒ chángcháng qǐng péngyǒu chī Yìndùníxīyà cài.</div>
+                <div class="sb-hanzi">晚上的时候,我喜欢和朋友一起去吃饭。我常常请朋友吃印度尼西亚菜。</div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: FRIENDS -->
+        <section id="s8">
+            <div class="chat-ui">
+                <div class="bubble me">Dinner tonight? Indonesian food on me! 🇮🇩</div>
+                <div class="bubble">Yes! Let's try it.</div>
+                <div class="bubble me">Let's try a new restaurant too.</div>
+            </div>
+            <div class="script-bar">
+                <div class="sb-pinyin">Wǒmen yě qù bùtóng de cānguǎn shìshì bié de cài.</div>
+                <div class="sb-hanzi">我们也去不同的餐馆试试别的菜。</div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: OUTRO -->
+        <section id="s9">
+            <h1 class="end-text">谢谢大家</h1>
+            <h2 style="color: white; margin-top: 20px;">Thank You!</h2>
+            <div class="script-bar">
+                <div class="sb-pinyin">Xièxie dàjiā, wǒ hěn gāoxìng rènshi nǐmen.</div>
+                <div class="sb-hanzi">谢谢大家,我很高兴认识你们。</div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
